@@ -6,7 +6,7 @@ paginate: true
 
 <!-- _class: title -->
 
-# AITuberKitのスライドモード解説
+# アバターデモのスライドモード解説
 
 ![](/slides/demo/images/logo.png)
 
@@ -14,14 +14,14 @@ paginate: true
 
 # 準備
 
-- AITuberKitで会話できる状態にしておく
+- アバターデモで会話できる状態にしておく
 - 対応AI:
 
   - OpenAI
   - Anthropic Claude
   - Google Gemini
 
-- ※ まだの方はAITuberKitの解説noteを参照（https://note.com/nike_cha_n/n/ne98acb25e00f）
+- ※ まだの方はアバターデモの解説noteを参照（https://note.com/nike_cha_n/n/ne98acb25e00f）
 
 ---
 

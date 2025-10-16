@@ -1,7 +1,7 @@
 import { buildUrl } from '@/utils/buildUrl'
 import Head from 'next/head'
 export const Meta = () => {
-  const title = 'AITuberKit'
+  const title = 'アバターデモ'
   const description =
     'Webブラウザだけで誰でも簡単にAIキャラと会話したり、Youtubeで配信したりできます。'
   const imageUrl = '/ogp.png'

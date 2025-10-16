@@ -9,6 +9,7 @@ import { synthesizeVoiceElevenlabsApi } from './synthesizeVoiceElevenlabs'
 import { synthesizeVoiceGoogleApi } from './synthesizeVoiceGoogle'
 import { synthesizeVoiceVoicevoxApi } from './synthesizeVoiceVoicevox'
 import { synthesizeVoiceAivisSpeechApi } from './synthesizeVoiceAivisSpeech'
+import { synthesizeVoiceAivisCloudApi } from './synthesizeVoiceAivisCloud'
 import { synthesizeVoiceGSVIApi } from './synthesizeVoiceGSVI'
 import { synthesizeVoiceOpenAIApi } from './synthesizeVoiceOpenAI'
 import { synthesizeVoiceAzureOpenAIApi } from './synthesizeVoiceAzureOpenAI'
@@ -117,6 +118,21 @@ async function synthesizeVoice(
           ss.aivisSpeechPitch,
           ss.aivisSpeechIntonation,
           ss.aivisSpeechServerUrl
+        )
+      case 'aivis_cloud':
+        return await synthesizeVoiceAivisCloudApi(
+          talk,
+          ss.aivisCloudApiKey,
+          ss.aivisCloudModelUuid,
+          ss.aivisCloudStyleId,
+          ss.aivisCloudStyleName,
+          ss.aivisCloudUseStyleName,
+          ss.aivisCloudSpeed,
+          ss.aivisCloudPitch,
+          ss.aivisCloudTempoDynamics,
+          ss.aivisCloudIntonationScale,
+          ss.aivisCloudPrePhonemeLength,
+          ss.aivisCloudPostPhonemeLength
         )
       case 'gsvitts':
         return await synthesizeVoiceGSVIApi(
@@ -351,6 +367,7 @@ export const testVoice = async (voiceType: AIVoice, customText?: string) => {
   const defaultMessages: Record<AIVoice, string> = {
     voicevox: 'ボイスボックスを使用します',
     aivis_speech: 'AivisSpeechを使用します',
+    aivis_cloud: 'AIVIS Cloud APIを使用します',
     koeiromap: 'コエイロマップを使用します',
     google: 'Google Text-to-Speechを使用します',
     stylebertvits2: 'StyleBertVITS2を使用します',

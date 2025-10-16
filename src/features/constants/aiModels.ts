@@ -20,6 +20,7 @@ export const aiModels: Record<AIService, string[]> = {
     'claude-3-5-haiku-20241022',
   ],
   google: [
+    'gemini-2.5-flash',
     'gemini-2.0-flash-001',
     'gemini-1.5-flash-latest',
     'gemini-1.5-flash-8b-latest',
@@ -85,6 +86,7 @@ export const slideConvertModels: Partial<Record<AIService, string[]>> = {
     'claude-3-5-haiku-20241022',
   ],
   google: [
+    'gemini-2.5-flash',
     'gemini-2.0-flash-001',
     'gemini-1.5-flash-latest',
     'gemini-1.5-flash-8b-latest',

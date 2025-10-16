@@ -84,6 +84,7 @@ export type AIVoice =
   | 'voicevox'
   | 'stylebertvits2'
   | 'aivis_speech'
+  | 'aivis_cloud'
   | 'nijivoice'
   | 'gsvitts'
   | 'elevenlabs'

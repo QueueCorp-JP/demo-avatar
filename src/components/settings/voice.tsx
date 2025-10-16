@@ -19,9 +19,14 @@ import settingsStore from '@/features/stores/settings'
 import { Link } from '../link'
 import { TextButton } from '../textButton'
 import speakers from '../speakers.json'
-// import speakers_aivis from '../speakers_aivis.json'
+import speakersAivisInitial from '../../../public/speakers_aivis.json'
 
 const Voice = () => {
+  const [speakersAivis, setSpeakersAivis] = useState(speakersAivisInitial)
+  const [aivisModels, setAivisModels] = useState<
+    Array<{ uuid: string; name: string; creator_name?: string }>
+  >([])
+  const [loadingModels, setLoadingModels] = useState(false)
   const koeiromapKey = settingsStore((s) => s.koeiromapKey)
   const elevenlabsApiKey = settingsStore((s) => s.elevenlabsApiKey)
 
@@ -41,6 +46,25 @@ const Voice = () => {
   const aivisSpeechPitch = settingsStore((s) => s.aivisSpeechPitch)
   const aivisSpeechIntonation = settingsStore((s) => s.aivisSpeechIntonation)
   const aivisSpeechServerUrl = settingsStore((s) => s.aivisSpeechServerUrl)
+  const aivisCloudApiKey = settingsStore((s) => s.aivisCloudApiKey)
+  const aivisCloudModelUuid = settingsStore((s) => s.aivisCloudModelUuid)
+  const aivisCloudStyleId = settingsStore((s) => s.aivisCloudStyleId)
+  const aivisCloudStyleName = settingsStore((s) => s.aivisCloudStyleName)
+  const aivisCloudUseStyleName = settingsStore((s) => s.aivisCloudUseStyleName)
+  const aivisCloudSpeed = settingsStore((s) => s.aivisCloudSpeed)
+  const aivisCloudPitch = settingsStore((s) => s.aivisCloudPitch)
+  const aivisCloudTempoDynamics = settingsStore(
+    (s) => s.aivisCloudTempoDynamics
+  )
+  const aivisCloudIntonationScale = settingsStore(
+    (s) => s.aivisCloudIntonationScale
+  )
+  const aivisCloudPrePhonemeLength = settingsStore(
+    (s) => s.aivisCloudPrePhonemeLength
+  )
+  const aivisCloudPostPhonemeLength = settingsStore(
+    (s) => s.aivisCloudPostPhonemeLength
+  )
   const stylebertvits2ServerUrl = settingsStore(
     (s) => s.stylebertvits2ServerUrl
   )
@@ -97,9 +121,27 @@ const Voice = () => {
     try {
       const response = await fetch('/speakers_aivis.json')
       const data = await response.json()
-      setSpeakers_aivis(data)
+      setSpeakersAivis(data)
     } catch (error) {
       console.error('Failed to fetch AIVIS speakers:', error)
+    }
+  }
+
+  // AIVIS Cloudのモデル一覧を取得する関数
+  const fetchAivisModels = async () => {
+    setLoadingModels(true)
+    try {
+      const response = await fetch(
+        '/api/get-aivis-models?sort=download&limit=30'
+      )
+      const data = await response.json()
+      if (data.models) {
+        setAivisModels(data.models)
+      }
+    } catch (error) {
+      console.error('Failed to fetch AIVIS models:', error)
+    } finally {
+      setLoadingModels(false)
     }
   }
 
@@ -179,6 +221,7 @@ const Voice = () => {
           <option value="google">{t('UsingGoogleTTS')}</option>
           <option value="stylebertvits2">{t('UsingStyleBertVITS2')}</option>
           <option value="aivis_speech">{t('UsingAivisSpeech')}</option>
+          <option value="aivis_cloud">{t('UsingAivisCloud')}</option>
           <option value="gsvitts">{t('UsingGSVITTS')}</option>
           <option value="elevenlabs">{t('UsingElevenLabs')}</option>
           <option value="openai">{t('UsingOpenAITTS')}</option>
@@ -581,7 +624,7 @@ const Voice = () => {
                     className="px-4 py-2 bg-white hover:bg-white-hover rounded-lg"
                   >
                     <option value="">{t('Select')}</option>
-                    {speakers_aivis.map((speaker) => (
+                    {speakersAivis.map((speaker) => (
                       <option key={speaker.id} value={speaker.id}>
                         {speaker.speaker}
                       </option>
@@ -602,7 +645,7 @@ const Voice = () => {
                         const updatedSpeakers =
                           await updatedSpeakersResponse.json()
                         // speakers_aivisを更新
-                        setSpeakers_aivis(updatedSpeakers)
+                        setSpeakersAivis(updatedSpeakers)
                       }
                     }}
                     className="ml-4"
@@ -656,6 +699,217 @@ const Voice = () => {
                     onChange={(e) => {
                       settingsStore.setState({
                         aivisSpeechIntonation: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                </div>
+              </>
+            )
+          } else if (selectVoice === 'aivis_cloud') {
+            return (
+              <>
+                <div>
+                  {t('AivisCloudInfo')}
+                  <br />
+                  <Link
+                    url="https://aivis-project.com/"
+                    label="https://aivis-project.com/"
+                  />
+                </div>
+                <div className="mt-4 font-bold">{t('AivisCloudApiKey')}</div>
+                <div className="mt-2">
+                  <input
+                    className="text-ellipsis px-4 py-2 w-col-span-4 bg-white hover:bg-white-hover rounded-lg"
+                    type="password"
+                    placeholder="..."
+                    value={aivisCloudApiKey}
+                    onChange={(e) =>
+                      settingsStore.setState({
+                        aivisCloudApiKey: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className="mt-4 font-bold">{t('AivisCloudModelUuid')}</div>
+                <div className="flex items-center gap-2">
+                  <select
+                    className="px-4 py-2 bg-white hover:bg-white-hover rounded-lg flex-1"
+                    value={aivisCloudModelUuid}
+                    onChange={(e) =>
+                      settingsStore.setState({
+                        aivisCloudModelUuid: e.target.value,
+                      })
+                    }
+                  >
+                    <option value="">{t('Select')}</option>
+                    {aivisModels.map((model) => (
+                      <option key={model.uuid} value={model.uuid}>
+                        {model.name}
+                        {model.creator_name && ` (${model.creator_name})`}
+                      </option>
+                    ))}
+                  </select>
+                  <TextButton
+                    onClick={fetchAivisModels}
+                    disabled={loadingModels}
+                    className="whitespace-nowrap"
+                  >
+                    {loadingModels ? t('Loading') : t('LoadModels')}
+                  </TextButton>
+                </div>
+                <div className="mt-2">
+                  <input
+                    className="text-ellipsis px-4 py-2 w-col-span-4 bg-white hover:bg-white-hover rounded-lg"
+                    type="text"
+                    placeholder={t('AivisCloudModelUuidPlaceholder')}
+                    value={aivisCloudModelUuid}
+                    onChange={(e) =>
+                      settingsStore.setState({
+                        aivisCloudModelUuid: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className="mt-4 font-bold">{t('AivisCloudStyleId')}</div>
+                <div className="mt-2">
+                  <input
+                    className="text-ellipsis px-4 py-2 w-col-span-4 bg-white hover:bg-white-hover rounded-lg"
+                    type="text"
+                    placeholder={t('AivisCloudStyleIdPlaceholder')}
+                    value={aivisCloudStyleId}
+                    onChange={(e) =>
+                      settingsStore.setState({
+                        aivisCloudStyleId: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className="mt-4 font-bold">{t('AivisCloudStyleName')}</div>
+                <div className="mt-2">
+                  <input
+                    className="text-ellipsis px-4 py-2 w-col-span-4 bg-white hover:bg-white-hover rounded-lg"
+                    type="text"
+                    placeholder=""
+                    value={aivisCloudStyleName}
+                    onChange={(e) =>
+                      settingsStore.setState({
+                        aivisCloudStyleName: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className="mt-4">
+                  <label className="flex items-center">
+                    <input
+                      type="checkbox"
+                      className="mr-2"
+                      checked={aivisCloudUseStyleName}
+                      onChange={(e) =>
+                        settingsStore.setState({
+                          aivisCloudUseStyleName: e.target.checked,
+                        })
+                      }
+                    />
+                    <span>{t('AivisCloudUseStyleName')}</span>
+                  </label>
+                </div>
+                <div className="mt-6 font-bold">
+                  <div className="select-none">
+                    {t('AivisCloudSpeed')}: {aivisCloudSpeed}
+                  </div>
+                  <input
+                    type="range"
+                    min={0.5}
+                    max={2}
+                    step={0.01}
+                    value={aivisCloudSpeed}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudSpeed: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                  <div className="select-none">
+                    {t('AivisCloudPitch')}: {aivisCloudPitch}
+                  </div>
+                  <input
+                    type="range"
+                    min={-0.15}
+                    max={0.15}
+                    step={0.01}
+                    value={aivisCloudPitch}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudPitch: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                  <div className="select-none">
+                    {t('AivisCloudTempoDynamics')}: {aivisCloudTempoDynamics}
+                  </div>
+                  <input
+                    type="range"
+                    min={0.5}
+                    max={2.0}
+                    step={0.01}
+                    value={aivisCloudTempoDynamics}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudTempoDynamics: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                  <div className="select-none">
+                    {t('AivisCloudIntonationScale')}:{' '}
+                    {aivisCloudIntonationScale}
+                  </div>
+                  <input
+                    type="range"
+                    min={0.0}
+                    max={2.0}
+                    step={0.01}
+                    value={aivisCloudIntonationScale}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudIntonationScale: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                  <div className="select-none">
+                    {t('AivisCloudPrePhonemeLength')}:{' '}
+                    {aivisCloudPrePhonemeLength}
+                  </div>
+                  <input
+                    type="range"
+                    min={0.0}
+                    max={1.0}
+                    step={0.01}
+                    value={aivisCloudPrePhonemeLength}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudPrePhonemeLength: Number(e.target.value),
+                      })
+                    }}
+                  ></input>
+                  <div className="select-none">
+                    {t('AivisCloudPostPhonemeLength')}:{' '}
+                    {aivisCloudPostPhonemeLength}
+                  </div>
+                  <input
+                    type="range"
+                    min={0.0}
+                    max={1.0}
+                    step={0.01}
+                    value={aivisCloudPostPhonemeLength}
+                    className="mt-2 mb-4 input-range"
+                    onChange={(e) => {
+                      settingsStore.setState({
+                        aivisCloudPostPhonemeLength: Number(e.target.value),
                       })
                     }}
                   ></input>

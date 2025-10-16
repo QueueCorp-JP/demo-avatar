@@ -20,7 +20,7 @@ const Description = () => {
         <div className="mb-6">
           <div className="my-2 whitespace-pre-line">
             このアプリケーションについて
-            AITuberKitでは、WebブラウザだけでAIキャラクターとの会話を楽しめます。キャラクターの変更や性格設定、音声調整は各設定項目を確認してください。
+            アバターデモでは、WebブラウザだけでAIキャラクターとの会話を楽しめます。キャラクターの変更や性格設定、音声調整は各設定項目を確認してください。
           </div>
         </div>
         <div className="my-10">

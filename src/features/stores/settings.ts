@@ -95,6 +95,17 @@ interface ModelProvider extends Live2DSettings {
   aivisSpeechPitch: number
   aivisSpeechIntonation: number
   aivisSpeechServerUrl: string
+  aivisCloudApiKey: string
+  aivisCloudModelUuid: string
+  aivisCloudStyleId: string
+  aivisCloudStyleName: string
+  aivisCloudUseStyleName: boolean
+  aivisCloudSpeed: number
+  aivisCloudPitch: number
+  aivisCloudTempoDynamics: number
+  aivisCloudIntonationScale: number
+  aivisCloudPrePhonemeLength: number
+  aivisCloudPostPhonemeLength: number
   stylebertvits2ServerUrl: string
   stylebertvits2ApiKey: string
   stylebertvits2ModelId: string
@@ -253,6 +264,32 @@ const settingsStore = create<SettingsState>()(
         parseFloat(process.env.NEXT_PUBLIC_AIVIS_SPEECH_INTONATION || '1.0') ||
         1.0,
       aivisSpeechServerUrl: '',
+      aivisCloudApiKey: process.env.AIVIS_CLOUD_API_KEY || '',
+      aivisCloudModelUuid: process.env.NEXT_PUBLIC_AIVIS_CLOUD_MODEL_UUID || '',
+      aivisCloudStyleId: process.env.NEXT_PUBLIC_AIVIS_CLOUD_STYLE_ID || '',
+      aivisCloudStyleName: process.env.NEXT_PUBLIC_AIVIS_CLOUD_STYLE_NAME || '',
+      aivisCloudUseStyleName:
+        process.env.NEXT_PUBLIC_AIVIS_CLOUD_USE_STYLE_NAME === 'true' || false,
+      aivisCloudSpeed:
+        parseFloat(process.env.NEXT_PUBLIC_AIVIS_CLOUD_SPEED || '1.0') || 1.0,
+      aivisCloudPitch:
+        parseFloat(process.env.NEXT_PUBLIC_AIVIS_CLOUD_PITCH || '0.0') || 0.0,
+      aivisCloudTempoDynamics:
+        parseFloat(
+          process.env.NEXT_PUBLIC_AIVIS_CLOUD_TEMPO_DYNAMICS || '1.0'
+        ) || 1.0,
+      aivisCloudIntonationScale:
+        parseFloat(
+          process.env.NEXT_PUBLIC_AIVIS_CLOUD_INTONATION_SCALE || '1.0'
+        ) || 1.0,
+      aivisCloudPrePhonemeLength:
+        parseFloat(
+          process.env.NEXT_PUBLIC_AIVIS_CLOUD_PRE_PHONEME_LENGTH || '0.1'
+        ) || 0.1,
+      aivisCloudPostPhonemeLength:
+        parseFloat(
+          process.env.NEXT_PUBLIC_AIVIS_CLOUD_POST_PHONEME_LENGTH || '0.1'
+        ) || 0.1,
       stylebertvits2ServerUrl: '',
       stylebertvits2ModelId:
         process.env.NEXT_PUBLIC_STYLEBERTVITS2_MODEL_ID || '0',
@@ -336,7 +373,7 @@ const settingsStore = create<SettingsState>()(
         process.env.NEXT_PUBLIC_CHARACTER_PRESET1 ||
         SYSTEM_PROMPT,
       selectedVrmPath:
-        process.env.NEXT_PUBLIC_SELECTED_VRM_PATH || '/vrm/nikechan_v1.vrm',
+        process.env.NEXT_PUBLIC_SELECTED_VRM_PATH || '/vrm/AvatarSample_A.vrm',
       selectedLive2DPath:
         process.env.NEXT_PUBLIC_SELECTED_LIVE2D_PATH ||
         '/live2d/nike01/nike01.model3.json',
@@ -486,6 +523,17 @@ const settingsStore = create<SettingsState>()(
         aivisSpeechPitch: state.aivisSpeechPitch,
         aivisSpeechIntonation: state.aivisSpeechIntonation,
         aivisSpeechServerUrl: state.aivisSpeechServerUrl,
+        aivisCloudApiKey: state.aivisCloudApiKey,
+        aivisCloudModelUuid: state.aivisCloudModelUuid,
+        aivisCloudStyleId: state.aivisCloudStyleId,
+        aivisCloudStyleName: state.aivisCloudStyleName,
+        aivisCloudUseStyleName: state.aivisCloudUseStyleName,
+        aivisCloudSpeed: state.aivisCloudSpeed,
+        aivisCloudPitch: state.aivisCloudPitch,
+        aivisCloudTempoDynamics: state.aivisCloudTempoDynamics,
+        aivisCloudIntonationScale: state.aivisCloudIntonationScale,
+        aivisCloudPrePhonemeLength: state.aivisCloudPrePhonemeLength,
+        aivisCloudPostPhonemeLength: state.aivisCloudPostPhonemeLength,
         stylebertvits2ServerUrl: state.stylebertvits2ServerUrl,
         stylebertvits2ModelId: state.stylebertvits2ModelId,
         stylebertvits2ApiKey: state.stylebertvits2ApiKey,
